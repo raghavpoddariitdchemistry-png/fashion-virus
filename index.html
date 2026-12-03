@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FASHION VIRUS — Sector 18 Noida | Contemporary Street &amp; Fusion Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Acid-Lime Scrolling Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <span>FASHION VIRUS COLLECTION</span>
+      <span>•</span>
+      <span>SECTOR 18 NOIDA FLAGSHIP</span>
+      <span>•</span>
+      <span>PAN-INDIA EXPRESS SHIPPING</span>
+      <span>•</span>
+      <span>NEW DROP 2026 LIVE NOW</span>
+      <span>•</span>
+      <span>FASHION VIRUS COLLECTION</span>
+      <span>•</span>
+      <span>SECTOR 18 NOIDA FLAGSHIP</span>
+      <span>•</span>
+      <span>PAN-INDIA EXPRESS SHIPPING</span>
+      <span>•</span>
+      <span>NEW DROP 2026 LIVE NOW</span>
+    </div>
+  </div>
+
+  <!-- Sleek Sticky Navigation -->
+  <header class="site-header">
+    <div class="header-shell">
+      <a href="#discover" class="brand-logo" data-tab-link="discover">
+        <span class="brand-diamond">◆</span>
+        <span class="brand-wordmark">FASHION VIRUS</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-tab="discover">DISCOVER</button>
+        <button class="nav-tab" data-tab="collection">
+          COLLECTION <span class="nav-count" id="navCollectionCount">8</span>
+        </button>
+        <button class="nav-tab" data-tab="stories">
+          STYLE STORIES <span class="nav-count" id="navStoriesCount">4</span>
+        </button>
+        <button class="nav-tab nav-tab-admin" data-tab="admin">
+          ADMIN
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 3-Way Theme Switcher: Light Gray, Dark, System (According to Computer) -->
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button class="theme-btn" data-theme-choice="light" title="Light Gray Theme">☀ Light</button>
+          <button class="theme-btn" data-theme-choice="dark" title="Dark Theme">☾ Dark</button>
+          <button class="theme-btn active" data-theme-choice="system" title="According to Computer">Auto</button>
+        </div>
+
+        <button class="icon-btn" id="openWishlistBtn" title="Saved Wishlist" aria-label="Open Wishlist">
+          ♡ <span class="badge-count" id="wishlistBadge">0</span>
+        </button>
+        <button class="bag-cta-btn" id="openCartBtn">
+          BAG (<span id="cartBadge">0</span>)
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <button class="nav-tab active" data-tab="discover">DISCOVER &amp; SUGGESTIONS</button>
+      <button class="nav-tab" data-tab="collection">ALL LISTED CLOTHES</button>
+      <button class="nav-tab" data-tab="stories">STYLE STORIES &amp; REVIEWS</button>
+      <button class="nav-tab nav-tab-admin" data-tab="admin">ADMIN ACCESS ONLY</button>
+      <div class="mobile-theme-row">
+        <span>Theme:</span>
+        <button class="theme-btn" data-theme-choice="light">Light Gray</button>
+        <button class="theme-btn" data-theme-choice="dark">Dark</button>
+        <button class="theme-btn active" data-theme-choice="system">Computer</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-frame">
+    <!-- ==================== TAB 1: DISCOVER ==================== -->
+    <section id="tab-discover" class="tab-view active">
+      <!-- 1. Split Editorial Hero Grid -->
+      <div class="hero-split-grid">
+        <div class="hero-left-panel">
+          <img src="assets/images/hero-campaign.jpg" alt="Fashion Virus Editorial Streetwear" class="hero-full-img" />
+          <div class="hero-left-overlay">
+            <button class="btn-acid-rect" id="heroNewArrivalsBtn">
+              CHECK NEW ARRIVALS
+            </button>
+          </div>
+          <span class="corner-tag">SECTOR 18 • NOIDA</span>
+        </div>
+
+        <div class="hero-right-panel">
+          <div class="hero-right-top">
+            <img src="assets/images/prod-jacket.jpg" alt="Fashion Virus Studio Lookbook" />
+            <div class="floating-sticker">
+              <span>FV</span>
+              <small>2026 DROP</small>
+            </div>
+          </div>
+          <div class="hero-right-bottom">
+            <span class="kicker-pill">NOIDA • GB NAGAR</span>
+            <h1>Creating<br />Unique Style.</h1>
+            <p>
+              From concept to street, <strong>Fashion Virus</strong> crafts heavyweight streetwear &amp; modern Indo-fusion garments built to expand from Sector 18, Noida to wardrobes across India.
+            </p>
+            <div class="hero-scroll-bar" id="scrollToSuggestionsBtn">
+              <span>SCROLL TO BUYER PICKS</span>
+              <span>↘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Bold Statement Band -->
+      <div class="statement-band">
+        <div class="statement-inner">
+          <span class="st-bold">FASHION VIRUS</span>
+          <span class="st-muted">SELECTED</span>
+          <span class="st-bold">NOIDA / 2026</span>
+        </div>
+      </div>
+
+      <!-- 3. Curated Buyer Suggestions — Asymmetric Bento Grid -->
+      <section class="grid-section reveal-block" id="buyerSuggestionsSection">
+        <div class="section-bar">
+          <div>
+            <h2>Buyer Suggestions — What To Cop</h2>
+            <p class="section-bar-sub">Stylist-recommended pieces buyers are picking first. Filter by your vibe.</p>
+          </div>
+          <div class="section-bar-right">
+            <div class="vibe-selector" role="group" aria-label="Filter buyer suggestions by vibe">
+              <button class="vibe-chip active" data-vibe="all">ALL PICKS</button>
+              <button class="vibe-chip" data-vibe="street">STREETWEAR</button>
+              <button class="vibe-chip" data-vibe="night">NIGHT OUT</button>
+              <button class="vibe-chip" data-vibe="campus">CAMPUS</button>
+              <button class="vibe-chip" data-vibe="fusion">INDO-FUSION</button>
+            </div>
+            <button class="see-all-link" data-tab-link="collection">SEE ALL →</button>
+          </div>
+        </div>
+
+        <div class="suggestions-bento" id="suggestionsGrid"></div>
+      </section>
+
+      <!-- 4. About Our Brand & Sector 18 Studio -->
+      <section class="grid-section reveal-block">
+        <div class="section-bar">
+          <h2>About Our Brand</h2>
+          <button class="see-all-link" data-tab-link="stories">READ STORIES →</button>
+        </div>
+
+        <div class="about-split-grid">
+          <div class="about-visual-col">
+            <img src="assets/images/lookbook-about.jpg" alt="Fashion Virus Studio Silhouette" />
+            <div class="about-tag-chip">260–420 GSM HEAVYWEIGHT</div>
+          </div>
+
+          <div class="about-rows-col">
+            <div class="about-row">
+              <div class="about-row-icon">✦</div>
+              <div class="about-row-content">
+                <h3>01 / VISION</h3>
+                <p>
+                  Started in Sector 18, Noida (GB Nagar), Fashion Virus was born to replace generic fast fashion with bold, limited-run streetwear and contemporary fusion cuts accessible to youth across India.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-row">
+              <div class="about-row-icon">◈</div>
+              <div class="about-row-content">
+                <h3>02 / INNOVATION</h3>
+                <p>
+                  Every drop combines 260–420 GSM super-combed fabrics, custom acid washes, and boxy silhouettes engineered for Indian weather—backed by instant online sizing and community feedback.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-row">
+              <div class="about-row-icon">📍</div>
+              <div class="about-row-content">
+                <h3>03 / SECTOR 18 FLAGSHIP STORE</h3>
+                <p>
+                  Visit us at <strong>Shop G-14, Main Market, Sector 18, Noida, GB Nagar, UP 201301</strong> (2 mins from Sector 18 Metro Gate 2). Open daily 11 AM – 9:30 PM for studio try-ons &amp; 2-hour pickup.
+                </p>
+                <div class="about-store-actions">
+                  <button class="btn-acid-sm" id="copyAddressBtn">COPY STORE ADDRESS</button>
+                  <button class="btn-outline-sm" id="toggleMapModalBtn">VIEW SECTOR 18 MAP</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Ready to Wear — 4-Column Strip -->
+      <section class="grid-section reveal-block">
+        <div class="section-bar">
+          <h2>Ready to wear</h2>
+          <button class="see-all-link" data-tab-link="collection">VIEW FULL CATALOG →</button>
+        </div>
+        <div class="ready-wear-grid" id="readyWearGrid"></div>
+      </section>
+
+      <!-- 6. Second Black Statement Band -->
+      <div class="statement-band">
+        <div class="statement-inner">
+          <span class="st-muted">SELECTED</span>
+          <span class="st-bold">DROP</span>
+          <span class="st-bold">FASHION VIRUS NOIDA</span>
+        </div>
+      </div>
+
+      <!-- 7. Stay Tuned / VIP Drop Signup Strip -->
+      <section class="stay-tuned-grid reveal-block">
+        <div class="st-col-left">
+          <span class="kicker-pill">COMMUNITY &amp; DROPS</span>
+          <h2>STAY TUNED TO OUR NEW DROPS AND UPDATES</h2>
+          <button class="btn-acid-rect" data-tab-link="stories">EXPLORE STYLE STORIES</button>
+        </div>
+
+        <div class="st-col-mid">
+          <img src="assets/images/prod-hoodie.jpg" alt="Fashion Virus Heavyweight Drop" />
+        </div>
+
+        <div class="st-col-right">
+          <p>
+            Consumers no longer follow one rigid rule of style. Fashion Virus gives you expressive streetwear and fusion garments to wear your identity loud—whether at Sector 18 market or anywhere across India.
+          </p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" required placeholder="YOUR EMAIL FOR VIP DROPS" />
+            <button type="submit" class="btn-black-rect">SUBSCRIBE</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: COLLECTION ==================== -->
+    <section id="tab-collection" class="tab-view">
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar">
+          <div class="sidebar-head">
+            <h2>CATALOG</h2>
+            <span class="mono-tag" id="catalogShowingCount">8 ITEMS</span>
+          </div>
+
+          <div class="sidebar-block">
+            <label class="sidebar-label" for="catalogSearch">SEARCH GARMENTS</label>
+            <input type="text" id="catalogSearch" class="sidebar-input" placeholder="Tee, cargo, kurta..." />
+          </div>
+
+          <div class="sidebar-block">
+            <span class="sidebar-label">CATEGORIES</span>
+            <div class="sidebar-cat-list" id="categoryPills">
+              <button class="cat-pill active" data-cat="All">All Listed Clothes</button>
+              <button class="cat-pill" data-cat="Tees & Tops">Tees &amp; Tops</button>
+              <button class="cat-pill" data-cat="Bottoms">Cargos &amp; Bottoms</button>
+              <button class="cat-pill" data-cat="Outerwear">Hoodies &amp; Jackets</button>
+              <button class="cat-pill" data-cat="Fusion & Sets">Fusion &amp; Co-ords</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <span class="sidebar-label">SIZE AVAILABILITY</span>
+            <div class="size-filter">
+              <button class="size-chip active" data-size="ALL">ALL</button>
+              <button class="size-chip" data-size="S">S</button>
+              <button class="size-chip" data-size="M">M</button>
+              <button class="size-chip" data-size="L">L</button>
+              <button class="size-chip" data-size="XL">XL</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <label class="sidebar-label" for="catalogSort">SORT BY</label>
+            <select id="catalogSort" class="sidebar-input">
+              <option value="featured">Featured First</option>
+              <option value="bestselling">Most Popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+
+          <div class="sidebar-store-note">
+            <strong>● LIVE INVENTORY</strong>
+            <p>All listed clothes are in stock at Shop G-14, Sector 18, Noida &amp; ready for Pan-India dispatch.</p>
+          </div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="product-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STYLE STORIES (EDITORIAL LUXURY GLASS LOOK FROM VIDEO) ==================== -->
+    <section id="tab-stories" class="tab-view">
+      <!-- Part A: Atmospheric Full-Bleed Story Showcase & Glass Form (Matching story_tab.mp4 00:01-00:03) -->
+      <div class="story-editorial-hero">
+        <div class="story-hero-bg">
+          <img src="assets/images/hero-campaign.jpg" alt="Fashion Virus Community Lookbook" />
+        </div>
+
+        <div class="story-hero-inner">
+          <div class="story-hero-copy">
+            <span class="story-micro-label">COMMUNITY / STYLE LOGBOOK</span>
+            <h1 class="story-serif-title">
+              Explore<br />
+              <em>Fashion Virus</em><br />
+              Stories
+            </h1>
+            <p class="story-hero-sub">
+              Real fit stories, Sector 18 store visits, and outfit reviews from buyers across Noida, Delhi NCR, and India.
+            </p>
+            <div class="story-hero-metrics">
+              <div>
+                <strong id="avgRatingDisplay">4.9 ★</strong>
+                <span>COMMUNITY RATING</span>
+              </div>
+              <div>
+                <strong id="totalReviewsDisplay">4</strong>
+                <span>VERIFIED STORIES</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tall Frosted Glass Input Card (Matching story_tab.mp4 phone/glass panel) -->
+          <div class="story-glass-panel">
+            <div class="glass-panel-top">
+              <span>FASHION VIRUS</span>
+              <span>SECTOR 18 • LOG</span>
+            </div>
+
+            <h2 class="glass-serif-head">Share Your <em>Story</em></h2>
+
+            <form id="storyForm" class="glass-form">
+              <div class="glass-field">
+                <label for="storyName">YOUR NAME</label>
+                <input type="text" id="storyName" required placeholder="e.g. Aarav Sharma" />
+              </div>
+
+              <div class="glass-field-row">
+                <div class="glass-field">
+                  <label for="storyCity">CITY / SECTOR</label>
+                  <input type="text" id="storyCity" required placeholder="Sector 18, Noida" />
+                </div>
+                <div class="glass-field">
+                  <label for="storyVibe">OCCASION</label>
+                  <select id="storyVibe">
+                    <option value="Streetwear">Streetwear</option>
+                    <option value="Store Visit">Sector 18 Visit</option>
+                    <option value="College / Campus">Campus</option>
+                    <option value="Party / Night Out">Night Out</option>
+                    <option value="Festive Fusion">Indo-Fusion</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="glass-field">
+                <label for="storyProduct">GARMENT WORN</label>
+                <select id="storyProduct"></select>
+              </div>
+
+              <div class="glass-field">
+                <label>YOUR RATING</label>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+                  <button type="button" class="star-btn active" data-rate="1">★</button>
+                  <button type="button" class="star-btn active" data-rate="2">★</button>
+                  <button type="button" class="star-btn active" data-rate="3">★</button>
+                  <button type="button" class="star-btn active" data-rate="4">★</button>
+                  <button type="button" class="star-btn active" data-rate="5">★</button>
+                  <span class="star-label" id="starLabel">5 / 5 — Fire Fit!</span>
+                </div>
+              </div>
+
+              <div class="glass-field">
+                <label for="storyText">YOUR FIT REVIEW &amp; STORY</label>
+                <textarea id="storyText" rows="2" required placeholder="How did it fit? Where did you wear it?"></textarea>
+              </div>
+
+              <button type="submit" class="glass-submit-row">
+                <span>PUBLISH STORY</span>
+                <span class="arrow-glide">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Select a Story Editorial Cards (Matching story_tab.mp4 00:03-00:07) -->
+      <div class="story-showcase-section">
+        <div class="story-showcase-header">
+          <div>
+            <span class="story-micro-label">LOOKBOOK REVIEWS</span>
+            <h2 class="story-serif-sub"><em>Select a</em> Story</h2>
+          </div>
+
+          <div class="story-filter-links">
+            <button class="story-filter-link active" data-story-filter="All">ALL ⌄</button>
+            <button class="story-filter-link" data-story-filter="Streetwear">STREETWEAR ⌄</button>
+            <button class="story-filter-link" data-story-filter="Store Visit">SECTOR 18 ⌄</button>
+            <button class="story-filter-link" data-story-filter="Party / Night Out">NIGHT OUT ⌄</button>
+            <button class="story-filter-link" data-story-filter="5">5★ ONLY ⌄</button>
+          </div>
+        </div>
+
+        <div class="editorial-stories-grid" id="storiesGrid">
+          <!-- Populated dynamically with luxury editorial cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMIN ACCESS ONLY ==================== -->
+    <section id="tab-admin" class="tab-view">
+      <div id="adminLoginGate" class="admin-gate-wrapper">
+        <div class="admin-gate-card">
+          <span class="kicker-pill">RESTRICTED PORTAL</span>
+          <h2>Admin Access Only</h2>
+          <p>
+            Store owner &amp; analytics portal for Fashion Virus (Sector 18 Noida + Online). Sign in to inspect sales charts, live orders, and leading garments.
+          </p>
+          <form id="adminLoginForm" class="gate-form">
+            <div class="form-group">
+              <label for="adminUsername">ADMIN ID</label>
+              <input type="text" id="adminUsername" placeholder="admin" required />
+            </div>
+            <div class="form-group">
+              <label for="adminPasscode">PASSCODE</label>
+              <input type="password" id="adminPasscode" placeholder="Enter passcode" required />
+            </div>
+            <div id="adminLoginError" class="form-error" hidden>
+              Invalid Admin ID or Passcode. Use demo access below.
+            </div>
+            <button type="submit" class="btn-black-rect btn-block">UNLOCK ADMIN PORTAL</button>
+          </form>
+          <div class="demo-creds-box">
+            <span>Demo Key:</span>
+            <code>admin</code> / <code>virus2026</code>
+            <button type="button" class="btn-link" id="fillDemoAdminBtn">Auto-fill &amp; Sign In</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminDashboard" hidden>
+        <div class="section-bar">
+          <div>
+            <h2>Admin Sales &amp; Orders Command</h2>
+            <p class="section-bar-sub">Live analytics combining Sector 18 Noida studio sales &amp; online Pan-India orders.</p>
+          </div>
+          <div class="admin-topbar-actions">
+            <div class="timeframe-switch" id="chartTimeframeSwitch">
+              <button class="tf-btn" data-tf="7d">7D</button>
+              <button class="tf-btn active" data-tf="30d">30D</button>
+              <button class="tf-btn" data-tf="6m">6M</button>
+            </div>
+            <button class="btn-outline-sm" id="resetDemoDataBtn">RESET DEMO DATA</button>
+            <button class="btn-black-sm" id="adminLogoutBtn">LOCK ADMIN</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">TOTAL SALES REVENUE</span>
+            <strong class="kpi-value" id="kpiTotalSales">₹0</strong>
+            <span class="kpi-trend positive">+28.4% growth rate</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">TOTAL ORDERS &amp; UNITS</span>
+            <strong class="kpi-value" id="kpiTotalOrders">0</strong>
+            <span class="kpi-trend">Sector 18 + Online</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">AVG. ORDER VALUE</span>
+            <strong class="kpi-value" id="kpiAvgOrder">₹0</strong>
+            <span class="kpi-trend">Pan-India &amp; NCR</span>
+          </div>
+          <div class="kpi-card kpi-card-acid">
+            <span class="kpi-label">🏆 #1 LEADING PRODUCT</span>
+            <strong class="kpi-value kpi-leader-name" id="kpiLeaderName">—</strong>
+            <span class="kpi-trend" id="kpiLeaderStats">0 units sold</span>
+          </div>
+        </div>
+
+        <div class="leader-spotlight" id="leaderSpotlight"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header">
+              <div>
+                <h3>Total Sales &amp; Order Volume Trend</h3>
+                <p>Hover over nodes to inspect exact ₹ revenue and order counts</p>
+              </div>
+              <div class="chart-legend-inline">
+                <span><i class="dot dot-lime"></i> Revenue (₹)</span>
+                <span><i class="dot dot-cyan"></i> Orders</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="salesTrendChartWrap"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Sales Mix by Category</h3>
+                <p>Revenue distribution across clothing lines</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="categoryDonutWrap"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Leading Products Leaderboard</h3>
+                <p>Top selling garments ranked by units &amp; revenue</p>
+              </div>
+            </div>
+            <div class="leaderboard-wrap" id="leadingProductsChartWrap"></div>
+          </div>
+
+          <div class="chart-card chart-card-wide">
+            <div class="chart-card-header">
+              <div>
+                <h3>Brand Expansion &amp; Channel Reach</h3>
+                <p>Sector 18 Noida Walk-ins vs Online NCR vs Pan-India Express</p>
+              </div>
+            </div>
+            <div class="channel-graphic-wrap" id="channelReachWrap"></div>
+          </div>
+        </div>
+
+        <div class="admin-bottom-grid">
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Live Customer Orders</h3>
+                <p>Orders placed on the storefront update here instantly</p>
+              </div>
+              <select id="adminOrderFilter" class="sidebar-input select-compact">
+                <option value="All">All Statuses</option>
+                <option value="Processing">Processing</option>
+                <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>ORDER ID</th>
+                    <th>CUSTOMER &amp; CHANNEL</th>
+                    <th>ITEMS</th>
+                    <th>TOTAL</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Add New Listed Cloth</h3>
+                <p>Publish new stock straight to Collection</p>
+              </div>
+            </div>
+            <form id="adminAddProductForm">
+              <div class="form-group">
+                <label for="newProdName">GARMENT NAME *</label>
+                <input type="text" id="newProdName" required placeholder="e.g. Cyber Grid Oversized Tee" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="newProdCat">CATEGORY</label>
+                  <select id="newProdCat">
+                    <option value="Tees & Tops">Tees &amp; Tops</option>
+                    <option value="Bottoms">Bottoms</option>
+                    <option value="Outerwear">Outerwear</option>
+                    <option value="Fusion & Sets">Fusion &amp; Sets</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="newProdPrice">PRICE (₹) *</label>
+                  <input type="number" id="newProdPrice" required min="299" step="1" placeholder="1499" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="newProdStock">INITIAL STOCK</label>
+                  <input type="number" id="newProdStock" required min="1" value="25" />
+                </div>
+                <div class="form-group">
+                  <label for="newProdVibe">BUYER VIBE</label>
+                  <select id="newProdVibe">
+                    <option value="street">Streetwear</option>
+                    <option value="night">Night Out</option>
+                    <option value="campus">Campus</option>
+                    <option value="fusion">Indo-Fusion</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="newProdImage">STUDIO PHOTO</label>
+                <select id="newProdImage">
+                  <option value="assets/images/prod-acid-tee.jpg">Acid Graphic Tee Studio</option>
+                  <option value="assets/images/prod-hoodie.jpg">Heavyweight Hoodie Studio</option>
+                  <option value="assets/images/prod-cargo.jpg">Utility Cargo Studio</option>
+                  <option value="assets/images/prod-jacket.jpg">Bomber Jacket Studio</option>
+                  <option value="assets/images/prod-kurta.jpg">Fusion Kurta Studio</option>
+                  <option value="assets/images/prod-coord.jpg">Linen Co-ord Studio</option>
+                  <option value="assets/images/prod-denim.jpg">Denim Overshirt Studio</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-acid-rect btn-block">+ LIST CLOTH IN STORE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Ticker -->
+    <div class="ticker-bar ticker-bar-thin">
+      <div class="ticker-track">
+        <span>FASHION VIRUS • SECTOR 18 NOIDA • GB NAGAR</span>
+        <span>•</span>
+        <span>EXPRESS PAN-INDIA SHIPPING</span>
+        <span>•</span>
+        <span>7-DAY EASY SIZE EXCHANGE</span>
+        <span>•</span>
+        <span>FASHION VIRUS • SECTOR 18 NOIDA • GB NAGAR</span>
+      </div>
+    </div>
+
+    <!-- Clean Architectural Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand-logo">
+            <span class="brand-diamond">◆</span>
+            <span class="brand-wordmark">FASHION VIRUS</span>
+          </div>
+          <p>
+            We believe standout streetwear and modern fusion fashion should be accessible to everyone—born in Sector 18, Noida and expanding across India.
+          </p>
+        </div>
+
+        <div>
+          <h4>Catalog</h4>
+          <ul>
+            <li><button class="footer-link-btn" data-tab-link="discover">Discover &amp; Suggestions</button></li>
+            <li><button class="footer-link-btn" data-tab-link="collection">All Listed Clothes</button></li>
+            <li><button class="footer-link-btn" data-tab-link="stories">Style Stories &amp; Reviews</button></li>
+            <li><button class="footer-link-btn" data-tab-link="admin">Admin Portal</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacts</h4>
+          <ul>
+            <li><a href="mailto:hello@fashionvirus.in">hello@fashionvirus.in</a></li>
+            <li><span>+91 98110 42018</span></li>
+            <li><span>Open Daily: 11 AM – 9:30 PM</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Our Store</h4>
+          <p class="footer-store-addr">
+            Shop G-14, Main Market,<br />
+            Sector 18, Noida, GB Nagar,<br />
+            Uttar Pradesh 201301, India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© FASHION VIRUS 2026 ALL RIGHTS RESERVED</span>
+        <span>SECTOR 18 • NOIDA • INDIA</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-card product-modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeProductModal" aria-label="Close modal">✕</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sector 18 Map Modal -->
+  <div class="modal-backdrop" id="mapModal" hidden>
+    <div class="modal-card wishlist-modal-card" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3>Sector 18, Noida Flagship Map</h3>
+        <button class="modal-close-inline" id="closeMapModal">✕</button>
+      </div>
+      <div class="stylized-map">
+        <div class="map-road road-h1"></div>
+        <div class="map-road road-h2"></div>
+        <div class="map-road road-v1"></div>
+        <div class="map-road road-v2"></div>
+        <div class="map-landmark lm-metro">🚇 Sector 18 Metro (Gate 2)</div>
+        <div class="map-landmark lm-mall">🏬 DLF Mall of India (400m)</div>
+        <div class="map-pin">
+          <div class="pin-core">FV</div>
+          <div class="pin-label">Fashion Virus Flagship<br /><small>G-14, Main Market, Sector 18</small></div>
+        </div>
+      </div>
+      <p class="map-modal-note">
+        Walk-in try-ons, custom styling, and 2-hour express pickup available daily from 11:00 AM to 9:30 PM IST.
+      </p>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-backdrop" id="wishlistModal" hidden>
+    <div class="modal-card wishlist-modal-card" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3>Saved Wishlist</h3>
+        <button class="modal-close-inline" id="closeWishlistModal">✕</button>
+      </div>
+      <div id="wishlistBody" class="wishlist-body"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag / Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div>
+        <h3>YOUR BAG</h3>
+        <small id="drawerSubtext">Free Pan-India delivery above ₹1,999</small>
+      </div>
+      <button class="modal-close-inline" id="closeCartBtn" aria-label="Close Bag">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">₹0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="cartShipping">₹99</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>TOTAL PAYABLE</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label for="checkoutName">CUSTOMER NAME *</label>
+          <input type="text" id="checkoutName" required placeholder="Your full name" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="checkoutCity">DELIVERY CITY *</label>
+            <input type="text" id="checkoutCity" required placeholder="Noida / Delhi / Mumbai" />
+          </div>
+          <div class="form-group">
+            <label for="checkoutChannel">FULFILLMENT</label>
+            <select id="checkoutChannel">
+              <option value="Online NCR">Express Delivery (NCR)</option>
+              <option value="Sector 18 Flagship">Sector 18 Store Pickup</option>
+              <option value="Pan-India Express">Pan-India Shipping</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-acid-rect btn-block" id="placeOrderBtn">
+          COMPLETE ORDER &amp; PAY
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

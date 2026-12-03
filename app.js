@@ -68,22 +68,60 @@
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice, true));
   });
 
-  // ==================== SMOOTH SCROLL REVEAL ====================
+  // ==================== SMOOTH SCROLL REVEAL & SCROLL PROGRESS ====================
+  let revealObserver = null;
   function initScrollReveal() {
     const blocks = document.querySelectorAll('.reveal-block');
     if (typeof IntersectionObserver === 'undefined') {
       blocks.forEach(b => b.classList.add('is-visible'));
       return;
     }
-    const obs = new IntersectionObserver((entries) => {
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    blocks.forEach(b => obs.observe(b));
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+    blocks.forEach(b => {
+      if (!b.classList.contains('is-visible')) {
+        revealObserver.observe(b);
+      }
+    });
+  }
+
+  // rAF-throttled scroll progress bar
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    const raf = window.requestAnimationFrame || (fn => setTimeout(fn, 16));
+    raf(() => {
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
+  // Subtle hero sticker mouse parallax
+  const heroRightTop = document.querySelector('.hero-right-top');
+  const floatingSticker = document.querySelector('.floating-sticker');
+  if (heroRightTop && floatingSticker) {
+    heroRightTop.addEventListener('mousemove', e => {
+      const rect = heroRightTop.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      floatingSticker.style.transform = `translate(${dx}px, ${dy}px) rotate(-1deg)`;
+    });
+    heroRightTop.addEventListener('mouseleave', () => {
+      floatingSticker.style.transform = '';
+    });
   }
 
   // ==================== HELPERS ====================
@@ -111,6 +149,14 @@
     updateGlobalBadges();
   }
 
+  function pulseBadge(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('badge-pop');
+    void el.offsetWidth;
+    el.classList.add('badge-pop');
+  }
+
   function updateGlobalBadges() {
     const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
     document.getElementById('cartBadge').textContent = cartCount;
@@ -130,6 +176,7 @@
     });
     document.getElementById('mobileNav').classList.remove('open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    initScrollReveal();
 
     if (tabName === 'admin' && state.adminUnlocked) {
       renderAdminView();
@@ -186,12 +233,12 @@
   });
 
   // ==================== BUYER SUGGESTIONS (ASYMMETRIC BENTO) ====================
-  function renderBentoCard(p, isFeatured = false) {
+  function renderBentoCard(p, isFeatured = false, idx = 0) {
     const selSize = chosenSizes[p.id] || 'M';
     return `
-      <article class="bento-card ${isFeatured ? 'bento-left-feature' : ''}">
+      <article class="bento-card stagger-card ${isFeatured ? 'bento-left-feature' : ''}" style="--stagger:${idx};">
         <div class="bento-media">
-          <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-quickview="${p.id}" />
+          <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-quickview="${p.id}" loading="lazy" decoding="async" />
           <span class="bento-tag">${escapeHTML(p.tag)}</span>
         </div>
         <div class="bento-body">
@@ -229,9 +276,9 @@
     const rest = filtered.slice(1, 4);
 
     grid.innerHTML = `
-      ${renderBentoCard(first, true)}
+      ${renderBentoCard(first, true, 0)}
       <div class="bento-right-stack">
-        ${rest.map(item => renderBentoCard(item, false)).join('')}
+        ${rest.map((item, i) => renderBentoCard(item, false, i + 1)).join('')}
       </div>
     `;
   }
@@ -250,17 +297,17 @@
     const grid = document.getElementById('readyWearGrid');
     if (!grid) return;
     const items = state.products.slice(0, 4);
-    grid.innerHTML = items.map(p => renderProductCardHTML(p)).join('');
+    grid.innerHTML = items.map((p, idx) => renderProductCardHTML(p, idx)).join('');
   }
 
   // ==================== SHARED PRODUCT CARD HTML ====================
-  function renderProductCardHTML(p) {
+  function renderProductCardHTML(p, idx = 0) {
     const isWish = state.wishlist.includes(p.id);
     const selectedSize = chosenSizes[p.id] || 'M';
     return `
-      <article class="product-card">
+      <article class="product-card stagger-card" style="--stagger:${idx};">
         <div class="product-thumb">
-          <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-quickview="${p.id}" />
+          <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-quickview="${p.id}" loading="lazy" decoding="async" />
           <span class="product-tag">${escapeHTML(p.tag)}</span>
           <button class="wishlist-toggle ${isWish ? 'active' : ''}" data-wish="${p.id}" title="Save to Wishlist">
             ${isWish ? '♥' : '♡'}
@@ -327,7 +374,7 @@
       return;
     }
 
-    grid.innerHTML = items.map(p => renderProductCardHTML(p)).join('');
+    grid.innerHTML = items.map((p, idx) => renderProductCardHTML(p, idx)).join('');
   }
 
   document.getElementById('categoryPills').addEventListener('click', e => {
@@ -348,9 +395,14 @@
     renderCatalog();
   });
 
+  let searchDebounce = null;
   document.getElementById('catalogSearch').addEventListener('input', e => {
-    catalogSearch = e.target.value;
-    renderCatalog();
+    const val = e.target.value;
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      catalogSearch = val;
+      renderCatalog();
+    }, 120);
   });
 
   document.getElementById('catalogSort').addEventListener('change', e => {
@@ -516,6 +568,7 @@
       showToast('REMOVED FROM WISHLIST');
     }
     persistAndRefresh();
+    pulseBadge('wishlistBadge');
     renderCatalog();
     renderReadyToWear();
     renderWishlistModal();
@@ -573,6 +626,13 @@
       showToast('SORRY, CURRENTLY OUT OF STOCK.');
       return;
     }
+    const totalInCartForProd = state.cart
+      .filter(i => i.productId === productId)
+      .reduce((s, i) => s + i.qty, 0);
+    if (totalInCartForProd + qty > prod.stock) {
+      showToast(`ONLY ${prod.stock} UNITS LEFT IN STOCK.`);
+      return;
+    }
     const existing = state.cart.find(item => item.productId === productId && item.size === size);
     if (existing) {
       existing.qty += qty;
@@ -580,6 +640,7 @@
       state.cart.push({ productId, size, qty });
     }
     persistAndRefresh();
+    pulseBadge('cartBadge');
     renderCart();
     openCartDrawer();
     showToast(`ADDED ${prod.name.toUpperCase()} (${size})`);
@@ -641,9 +702,20 @@
       const [idxStr, deltaStr] = qtyBtn.dataset.qtyDelta.split(':');
       const idx = Number(idxStr);
       const delta = Number(deltaStr);
-      if (state.cart[idx]) {
-        state.cart[idx].qty += delta;
-        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      const item = state.cart[idx];
+      if (item) {
+        if (delta > 0) {
+          const prod = state.products.find(p => p.id === item.productId);
+          const totalForProd = state.cart
+            .filter(i => i.productId === item.productId)
+            .reduce((s, i) => s + i.qty, 0);
+          if (prod && totalForProd + delta > prod.stock) {
+            showToast(`MAX STOCK REACHED (${prod.stock} LEFT)`);
+            return;
+          }
+        }
+        item.qty += delta;
+        if (item.qty <= 0) state.cart.splice(idx, 1);
         persistAndRefresh();
         renderCart();
       }
@@ -740,11 +812,11 @@
       return;
     }
 
-    grid.innerHTML = filtered.map(s => {
+    grid.innerHTML = filtered.map((s, idx) => {
       const prod = findProductByStoryName(s.productName);
       const stars = '★'.repeat(s.rating) + '☆'.repeat(5 - s.rating);
       return `
-        <article class="editorial-story-card">
+        <article class="editorial-story-card stagger-card" style="--stagger:${idx};">
           <div class="esc-topbar">
             <span>${escapeHTML(s.vibe.toUpperCase())}</span>
             <span>${stars} · ${escapeHTML(s.date.toUpperCase())}</span>
@@ -1045,6 +1117,15 @@
     e.target.reset();
     renderAll();
     showToast(`LISTED "${name.toUpperCase()}" IN COLLECTION!`);
+  });
+
+  // Close modals/drawer cleanly on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    document.getElementById('productModal').hidden = true;
+    document.getElementById('wishlistModal').hidden = true;
+    document.getElementById('mapModal').hidden = true;
+    closeCartDrawer();
   });
 
   // ==================== INITIAL RENDER ====================

@@ -71,8 +71,20 @@ body {
   font-family: var(--font-sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--accent));
+  z-index: 200;
+  pointer-events: none;
+  transition: width 0.08s linear;
 }
 
 img {
@@ -378,23 +390,64 @@ button {
 
 .tab-view.active {
   display: block;
-  animation: tabGlide 0.42s var(--ease-smooth);
+  animation: coolTabEnter 0.52s var(--ease-smooth) both;
 }
 
-@keyframes tabGlide {
+@keyframes coolTabEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px) scale(0.99);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: badgePop 0.36s var(--ease-smooth);
+}
+
+.stagger-card {
+  animation: cardFloatIn 0.52s var(--ease-smooth) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms);
 }
 
 /* ==================== REUSABLE BUTTONS ==================== */
 .btn-acid-rect,
 .btn-black-rect {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -407,6 +460,22 @@ button {
   letter-spacing: 0.08em;
   border: none;
   transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background 0.25s ease;
+}
+
+.btn-acid-rect::after,
+.btn-black-rect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn-acid-rect:hover::after,
+.btn-black-rect:hover::after {
+  transform: translateX(120%);
 }
 
 .btn-acid-rect {
@@ -2056,7 +2125,15 @@ button {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: var(--shadow-hover);
-  animation: tabGlide 0.28s var(--ease-smooth);
+  animation: modalPop 0.34s var(--ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .wishlist-modal-card { width: min(520px, 100%); padding: 22px; }

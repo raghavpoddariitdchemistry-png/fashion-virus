@@ -106,24 +106,28 @@ function renderSalesTrendChart(state, timeframe) {
   `;
 
   const tooltip = container.querySelector('#salesTrendTooltip');
+  const showTip = (idx) => {
+    const pt = pts[idx];
+    if (!pt || !tooltip) return;
+    tooltip.hidden = false;
+    tooltip.innerHTML = `
+      <strong style="color:#d4ff00;">${pt.label}</strong><br/>
+      Revenue: <b>${formatINR(pt.revenue)}</b><br/>
+      Orders: <b style="color:#38bdf8;">${pt.orders}</b>
+    `;
+    const leftPct = Math.min(82, Math.max(18, (pt.x / w) * 100));
+    const topPx = Math.max(8, (pt.y / h) * 250 - 74);
+    tooltip.style.left = leftPct + '%';
+    tooltip.style.transform = 'translateX(-50%)';
+    tooltip.style.top = topPx + 'px';
+  };
+
   container.querySelectorAll('.chart-hit-zone, .chart-hit-dot').forEach(el => {
-    el.addEventListener('mouseenter', e => {
-      const idx = Number(e.target.dataset.idx);
-      const pt = pts[idx];
-      tooltip.hidden = false;
-      tooltip.innerHTML = `
-        <strong style="color:#d4ff00;">${pt.label}</strong><br/>
-        Revenue: <b>${formatINR(pt.revenue)}</b><br/>
-        Orders: <b style="color:#38bdf8;">${pt.orders}</b>
-      `;
-      const rect = container.getBoundingClientRect();
-      const leftPct = (pt.x / w) * rect.width;
-      const topPct = (pt.y / h) * 250;
-      tooltip.style.left = Math.min(rect.width - 140, Math.max(10, leftPct - 55)) + 'px';
-      tooltip.style.top = Math.max(0, topPct - 68) + 'px';
-    });
+    const idx = Number(el.dataset.idx);
+    el.addEventListener('mouseenter', () => showTip(idx));
+    el.addEventListener('touchstart', () => showTip(idx), { passive: true });
     el.addEventListener('mouseleave', () => {
-      tooltip.hidden = true;
+      if (tooltip) tooltip.hidden = true;
     });
   });
 }

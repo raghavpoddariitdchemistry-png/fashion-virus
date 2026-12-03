@@ -307,9 +307,25 @@ function loadStoreState() {
     const raw = localStorage.getItem(FV_STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
+    const defaults = createDefaultState();
+    const products = Array.isArray(parsed.products) && parsed.products.length
+      ? parsed.products.map(p => ({
+          ...p,
+          image: typeof p.image === 'string' ? p.image.replace(/\.png$/i, '.jpg') : 'assets/images/prod-acid-tee.jpg',
+          sizes: Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL'],
+          vibes: Array.isArray(p.vibes) ? p.vibes : ['street'],
+          stock: Number.isFinite(Number(p.stock)) ? Math.max(0, Number(p.stock)) : 10,
+          unitsSold: Number.isFinite(Number(p.unitsSold)) ? Math.max(0, Number(p.unitsSold)) : 0,
+          price: Number.isFinite(Number(p.price)) ? Math.max(1, Number(p.price)) : 999
+        }))
+      : defaults.products;
     return {
-      ...createDefaultState(),
-      ...parsed
+      products,
+      stories: Array.isArray(parsed.stories) ? parsed.stories : defaults.stories,
+      orders: Array.isArray(parsed.orders) ? parsed.orders : defaults.orders,
+      cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+      wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : defaults.wishlist,
+      adminUnlocked: Boolean(parsed.adminUnlocked)
     };
   } catch (e) {
     return createDefaultState();

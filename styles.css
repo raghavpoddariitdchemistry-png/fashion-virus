@@ -546,11 +546,12 @@ button {
   color: var(--ink);
 }
 
-/* ==================== DISCOVER: SMOOTH SPLIT HERO ==================== */
+/* ==================== DISCOVER: VIDEO-FAITHFUL ARCHITECTURAL SPLIT HERO ==================== */
 .hero-split-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   border-bottom: 1px solid var(--line);
+  min-height: 580px;
 }
 
 .hero-left-panel {
@@ -577,7 +578,7 @@ button {
   inset: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.38));
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32));
 }
 
 .corner-tag {
@@ -586,7 +587,7 @@ button {
   left: 20px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(17, 18, 22, 0.78);
+  background: rgba(17, 18, 22, 0.8);
   backdrop-filter: blur(10px);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -598,37 +599,84 @@ button {
 .hero-right-panel {
   display: grid;
   grid-template-rows: 1fr auto;
-  background: var(--bg-surface);
+  background: var(--bg-card);
 }
 
-.hero-right-top {
+.hero-right-content-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 530px;
+}
+
+.hero-right-copy-col {
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), transparent 58%);
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+
+.hero-floating-emblem {
+  align-self: flex-end;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  transform: rotate(8deg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.45s var(--ease-smooth);
+}
+
+.hero-right-panel:hover .hero-floating-emblem {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.hero-copy-stack h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.95rem);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+
+.hero-copy-stack p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.hero-right-portrait-col {
   position: relative;
   background: #1a1d24;
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
-  max-height: 320px;
 }
 
-.hero-right-top img {
+.hero-right-portrait-col img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 18%;
   transition: transform 0.9s var(--ease-smooth);
 }
 
-.hero-right-top:hover img {
-  transform: scale(1.04);
+.hero-right-portrait-col:hover img {
+  transform: scale(1.05);
 }
 
 .floating-sticker {
   position: absolute;
-  right: 20px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   background: rgba(17, 18, 22, 0.85);
   backdrop-filter: blur(10px);
   color: var(--accent);
-  padding: 10px 16px;
+  padding: 9px 14px;
   border-radius: 12px;
   border: 1px solid rgba(216, 255, 0, 0.45);
   text-align: center;
@@ -636,57 +684,32 @@ button {
   transition: transform 0.35s var(--ease-smooth);
 }
 
-.hero-right-top:hover .floating-sticker {
-  transform: rotate(0deg) scale(1.04);
-}
-
 .floating-sticker span {
   display: block;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1;
 }
 
 .floating-sticker small {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   color: #ffffff;
 }
 
-.hero-right-bottom {
-  padding: 32px 36px 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.hero-right-bottom h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.6vw, 3.15rem);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  margin: 0 0 12px;
-}
-
-.hero-right-bottom p {
-  margin: 0 0 24px;
-  font-size: 0.94rem;
-  color: var(--ink-muted);
-  max-width: 470px;
-}
-
 .hero-scroll-bar {
-  margin: 0 -36px;
-  padding: 14px 36px;
+  padding: 13px 28px;
   border-top: 1px solid var(--line);
+  background: rgba(216, 255, 0, 0.25);
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--ink);
   cursor: pointer;
-  transition: background 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
+  transition: background 0.28s var(--ease-smooth);
 }
 
 .hero-scroll-bar:hover {
@@ -721,18 +744,32 @@ button {
   color: #5b6270;
 }
 
-/* ==================== SECTION BAR & BENTO BUYER SUGGESTIONS ==================== */
-.grid-section {
+.acid-divider-strip {
+  background: var(--accent);
+  color: #111216;
+  padding: 7px 28px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
+/* ==================== SECTION BAR & HAIRLINE BENTO CLOTHES GRID (REF 00:01-00:02) ==================== */
+.grid-section {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
 .section-bar {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 28px 32px 22px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 18px;
   flex-wrap: wrap;
 }
@@ -746,7 +783,7 @@ button {
 
 .section-bar-sub {
   margin: 4px 0 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
 }
 
@@ -782,7 +819,7 @@ button {
 .vibe-chip {
   padding: 7px 14px;
   border-radius: 999px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -802,62 +839,81 @@ button {
   border-color: #141519;
 }
 
-/* Bento Grid */
+/* Zero-Gap Hairline Bento Clothes Grid (Matches 00:01-00:02) */
 .suggestions-bento {
-  max-width: 1440px;
-  margin: 0 auto 32px;
-  padding: 0 32px;
   display: grid;
-  grid-template-columns: 1.04fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.bento-left-feature {
+  border-right: 1px solid var(--line);
 }
 
 .bento-right-stack {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 0;
 }
 
 .bento-card {
   display: flex;
   flex-direction: column;
   background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.28s var(--ease-smooth);
 }
 
-.bento-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
+.bento-left-feature.bento-card {
+  border-bottom: none;
+}
+
+.bento-right-stack .bento-card:nth-child(1) {
+  border-right: 1px solid var(--line);
 }
 
 .bento-right-stack .bento-card:nth-child(3) {
   grid-column: span 2;
+  border-bottom: none;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  align-items: center;
+  align-items: stretch;
+}
+
+.bento-card:hover {
+  background: var(--bg-surface);
 }
 
 .bento-media {
   position: relative;
   overflow: hidden;
   background: #181b22;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s var(--ease-smooth);
+}
+
+.bento-left-feature .bento-media,
+.bento-card:hover .bento-media {
+  border-bottom-color: var(--accent);
 }
 
 .bento-left-feature .bento-media {
-  aspect-ratio: 4 / 4.1;
+  aspect-ratio: 4 / 3.9;
 }
 
 .bento-right-stack .bento-card:not(:nth-child(3)) .bento-media {
-  aspect-ratio: 4 / 3.6;
+  aspect-ratio: 4 / 3.5;
 }
 
 .bento-right-stack .bento-card:nth-child(3) .bento-media {
   height: 100%;
-  min-height: 215px;
+  min-height: 235px;
+  border-bottom: none;
+  border-right: 3px solid transparent;
+}
+
+.bento-right-stack .bento-card:nth-child(3):hover .bento-media {
+  border-right-color: var(--accent);
 }
 
 .bento-media img {
@@ -865,7 +921,7 @@ button {
   height: 100%;
   object-fit: cover;
   cursor: pointer;
-  transition: transform 0.7s var(--ease-smooth);
+  transition: transform 0.75s var(--ease-smooth);
 }
 
 .bento-card:hover .bento-media img {
@@ -886,7 +942,7 @@ button {
 }
 
 .bento-body {
-  padding: 18px 20px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -902,20 +958,21 @@ button {
 
 .bento-title-row h3 {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 700;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .bento-price {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .bento-pitch {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
@@ -928,36 +985,31 @@ button {
   padding-top: 6px;
 }
 
-/* ==================== ABOUT OUR BRAND SPLIT ==================== */
+/* ==================== ABOUT OUR BRAND SPLIT (REF 00:03) ==================== */
 .about-split-grid {
-  max-width: 1440px;
-  margin: 0 auto 32px;
-  padding: 0 32px;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 20px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0;
 }
 
 .about-visual-col {
   position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
   background: #ffffff;
   display: grid;
   place-items: center;
-  box-shadow: var(--shadow-soft);
+  overflow: hidden;
 }
 
 .about-visual-col img {
-  max-height: 480px;
+  max-height: 490px;
   width: 100%;
   object-fit: cover;
-  transition: transform 0.7s var(--ease-smooth);
+  transition: transform 0.8s var(--ease-smooth);
 }
 
 .about-visual-col:hover img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .about-tag-chip {
@@ -976,24 +1028,25 @@ button {
 .about-rows-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
 .about-row {
   display: grid;
   grid-template-columns: 48px 1fr;
-  gap: 14px;
-  padding: 22px 24px;
+  gap: 16px;
+  padding: 24px 30px;
   background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  border-bottom: 1px solid var(--line);
   flex: 1;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.3s var(--ease-smooth);
+  transition: background-color 0.25s ease;
+}
+
+.about-row:last-child {
+  border-bottom: none;
 }
 
 .about-row:hover {
-  transform: translateY(-2px);
+  background: var(--bg-surface);
 }
 
 .about-row-icon {
@@ -1027,65 +1080,85 @@ button {
   margin-top: 14px;
 }
 
-/* ==================== READY TO WEAR 4-COL STRIP ==================== */
+/* ==================== READY TO WEAR 4-COL ZERO-GAP STRIP (REF 00:04) ==================== */
 .ready-wear-grid {
-  max-width: 1440px;
-  margin: 0 auto 36px;
-  padding: 0 32px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 0;
 }
 
-/* ==================== STAY TUNED STRIP ==================== */
+.ready-wear-grid .product-card {
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ready-wear-grid .product-card:last-child {
+  border-right: none;
+}
+
+.ready-wear-grid .product-card:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--bg-surface);
+}
+
+.ready-wear-grid .product-thumb {
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s var(--ease-smooth);
+}
+
+.ready-wear-grid .product-card:hover .product-thumb {
+  border-bottom-color: var(--accent);
+}
+
+/* ==================== STAY TUNED 3-COL HAIRLINE SPLIT (REF 00:05-00:06) ==================== */
 .stay-tuned-grid {
-  max-width: 1440px;
-  margin: 32px auto;
-  padding: 0 32px;
   display: grid;
-  grid-template-columns: 1fr 0.78fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1fr 0.72fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-card);
 }
 
 .st-col-left,
 .st-col-right {
-  padding: 30px;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  padding: 36px 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px;
-  box-shadow: var(--shadow-soft);
+  gap: 24px;
+}
+
+.st-col-left {
+  border-right: 1px solid var(--line);
 }
 
 .st-col-left h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  line-height: 1.08;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.06;
   margin: 0;
 }
 
 .st-col-mid {
-  border-radius: 18px;
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
   background: #181b22;
   overflow: hidden;
-  box-shadow: var(--shadow-soft);
 }
 
 .st-col-mid img {
   width: 100%;
   height: 100%;
-  min-height: 290px;
+  min-height: 320px;
   object-fit: cover;
-  transition: transform 0.7s var(--ease-smooth);
+  transition: transform 0.8s var(--ease-smooth);
 }
 
 .st-col-mid:hover img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .st-col-right p {
@@ -2204,11 +2277,12 @@ button {
 .wishlist-body { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 
 .toast-container { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; }
-.toast { background: #141519; color: var(--accent); border: 1px solid rgba(216, 255, 0, 0.5); border-radius: 12px; padding: 11px 18px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); animation: tabGlide 0.25s var(--ease-smooth); }
+.toast { background: #141519; color: var(--accent); border: 1px solid rgba(216, 255, 0, 0.5); border-radius: 12px; padding: 11px 18px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); animation: modalPop 0.28s var(--ease-smooth); }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
   .ready-wear-grid { grid-template-columns: repeat(2, 1fr); }
+  .ready-wear-grid .product-card { border-bottom: 1px solid var(--line); }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .story-hero-inner { grid-template-columns: 1fr; }
@@ -2220,6 +2294,7 @@ button {
   .header-actions .theme-switcher { display: none; }
   .mobile-menu-btn { display: flex; }
   .hero-split-grid,
+  .hero-right-content-split,
   .suggestions-bento,
   .about-split-grid,
   .stay-tuned-grid,
@@ -2230,9 +2305,20 @@ button {
   .editorial-stories-grid {
     grid-template-columns: 1fr;
   }
+  .hero-left-panel,
+  .hero-right-copy-col,
+  .bento-left-feature,
+  .about-visual-col,
+  .st-col-left,
+  .st-col-mid {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-right-portrait-col { min-height: 280px; }
   .catalog-sidebar { position: static; }
   .bento-right-stack { grid-template-columns: 1fr; }
   .bento-right-stack .bento-card:nth-child(3) { grid-column: span 1; grid-template-columns: 1fr; }
+  .bento-right-stack .bento-card:nth-child(1) { border-right: none; }
   .chart-card-wide { grid-column: span 1; }
   .donut-layout { grid-template-columns: 1fr; justify-items: center; }
   .channel-cards { grid-template-columns: 1fr; }
@@ -2242,12 +2328,9 @@ button {
   .product-grid,
   .ready-wear-grid,
   .kpi-grid { grid-template-columns: 1fr; }
+  .ready-wear-grid .product-card { border-right: none; }
   .header-shell,
   .section-bar,
-  .suggestions-bento,
-  .about-split-grid,
-  .ready-wear-grid,
-  .stay-tuned-grid,
   .catalog-layout,
   .kpi-grid,
   .charts-grid,

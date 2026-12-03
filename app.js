@@ -110,16 +110,16 @@
   }, { passive: true });
 
   // Subtle hero sticker mouse parallax
-  const heroRightTop = document.querySelector('.hero-right-top');
+  const heroPortraitCol = document.querySelector('.hero-right-portrait-col');
   const floatingSticker = document.querySelector('.floating-sticker');
-  if (heroRightTop && floatingSticker) {
-    heroRightTop.addEventListener('mousemove', e => {
-      const rect = heroRightTop.getBoundingClientRect();
+  if (heroPortraitCol && floatingSticker) {
+    heroPortraitCol.addEventListener('mousemove', e => {
+      const rect = heroPortraitCol.getBoundingClientRect();
       const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
       const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
       floatingSticker.style.transform = `translate(${dx}px, ${dy}px) rotate(-1deg)`;
     });
-    heroRightTop.addEventListener('mouseleave', () => {
+    heroPortraitCol.addEventListener('mouseleave', () => {
       floatingSticker.style.transform = '';
     });
   }
